@@ -32,6 +32,7 @@ $options = [
     'isReadonly' => MyTDX\is_readonly(),
     'csrfToken' => MyTDX\Csrf::token(),
     'showdate' => Config::get('showdate', 1) ? true : false,
+    'firstdayofweek' => (int)Config::get('firstdayofweek', 1),
     'alientags' => Config::get('alientags', 1) ? true : false,
     'taskxrefs' => Config::get('taskxrefs', 1) ? true : false,
     'autotag' => Config::get('autotag', 1) ? true : false,

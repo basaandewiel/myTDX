@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <title><?php echo MyTDX\e($title); ?></title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" type="text/css" href="<?php echo MyTDX\e($themeDir); ?>style.css" media="all">
+<link rel="stylesheet" type="text/css" href="<?php echo MyTDX\e($themeDir); ?>style.css?v=28" media="all">
 <link rel="stylesheet" type="text/css" href="<?php echo MyTDX\e($themeDir); ?>tags.css" media="all">
 <link rel="shortcut icon" href="favicon.ico">
 </head>
@@ -23,7 +23,7 @@ window.MTTX = {
 </script>
 <script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/api.js?v=27"></script>
 <script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/ui.js?v=27"></script>
-<script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/datepicker.js?v=27"></script>
+<script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/datepicker.js?v=28"></script>
 <script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/qrcode.js?v=27"></script>
 <script type="text/javascript" src="<?php echo MyTDX\e($baseUrl); ?>js/app.js?v=27"></script>
 

@@ -2,7 +2,12 @@
 (function () {
     'use strict';
 
-    var DAYS = window.MTTX.lang.days_min || ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    var rawDays = window.MTTX.lang.days_min || ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    // Language files provide Sunday-first weekday names. Rotate them so the
+    // configured first day of week (default Monday) is the first column.
+    var firstDayOfWeek = parseInt(window.MTTX.options && window.MTTX.options.firstdayofweek, 10);
+    if (isNaN(firstDayOfWeek) || firstDayOfWeek < 0 || firstDayOfWeek > 6) firstDayOfWeek = 1;
+    var DAYS = rawDays.slice(firstDayOfWeek).concat(rawDays.slice(0, firstDayOfWeek));
     var MONTHS = window.MTTX.lang.months_long || [];
 
     var activePicker = null;
@@ -127,7 +132,8 @@
 
         var tbody = el('tbody');
         var firstDay = new Date(currentYear, currentMonth, 1);
-        var startWeekday = firstDay.getDay();
+        // Shift the Sunday-based weekday index so the configured first day is column 0.
+        var startWeekday = (firstDay.getDay() - firstDayOfWeek + 7) % 7;
         var dim = new Date(currentYear, currentMonth + 1, 0).getDate();
         var today = new Date();
         var todayStr = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
