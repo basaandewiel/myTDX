@@ -334,15 +334,17 @@
                 a.textContent = exclude ? tag.slice(1) : tag;
                 a.className = 'tag-link' + (exclude ? ' tag-filter-exclude' : '');
                 a.setAttribute('data-tag', tag);
+                a.title = L('tagfilter_cancel');
                 a.addEventListener('click', function (e) { e.preventDefault(); removeTagFilter(tag); });
                 span.appendChild(a);
+                var x = document.createElement('a');
+                x.href = '#';
+                x.className = 'mtt-filter-close mtt-filter-close-tag';
+                x.title = L('tagfilter_cancel');
+                x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); removeTagFilter(tag); });
+                span.appendChild(x);
                 span.appendChild(document.createTextNode(' '));
             });
-            var close = document.createElement('a');
-            close.href = '#';
-            close.className = 'mtt-filter-close';
-            close.addEventListener('click', function (e) { e.preventDefault(); clearTagFilter(); });
-            span.appendChild(close);
             container.appendChild(span);
         }
     }
@@ -653,8 +655,11 @@
 
     function addTagFilter(text) {
         var tags = state.filter.tags ? state.filter.tags.split(',') : [];
-        if (tags.indexOf(text) === -1) {
+        var idx = tags.indexOf(text);
+        if (idx === -1) {
             tags.push(text);
+        } else {
+            tags.splice(idx, 1);
         }
         state.filter.tags = tags.join(',');
         loadTasks();
